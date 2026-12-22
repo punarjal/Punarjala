@@ -7,14 +7,12 @@ export default function Hero() {
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero-content">
-          <h1 className="hero-title">
-            Revive. Recharge. <span className="text-gradient">Secure.</span>
-          </h1>
+          <h1 className="hero-title">Revive. Recharge. Secure.</h1>
+
+          <p className="hero-motto">Every Drop, A Better Tomorrow.</p>
 
           <p className="hero-subtitle">
             Engineering water solutions that sustain communities and ecosystems.
-            <br />
-            Every Drop, A Better Tomorrow.
           </p>
 
           <div className="hero-actions">
