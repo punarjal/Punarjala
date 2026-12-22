@@ -82,7 +82,7 @@ export default function Contact() {
             <h2 className="section-title">Start a Conversation on Water &amp; Sustainability</h2>
             <p>
               Whether you need a water audit, lake rejuvenation plan, rainwater harvesting system,
-              or a Detailed Project Report (DPR), Our Team is ready to Collaborate.
+              or a Detailed Project Report (DPR), our Team is ready to Collaborate.
             </p>
 
             <div className="contact-details">
