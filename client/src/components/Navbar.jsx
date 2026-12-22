@@ -28,7 +28,7 @@ export default function Navbar() {
 
         <nav className="desktop-nav" aria-label="Primary Navigation">
           <a href="#about" className="nav-link">About Us</a>
-          <a href="#roadmap" className="nav-link">Our Elements</a>
+          <a href="#roadmap" className="nav-link">Our Roadmap</a>
           <a href="#solutions" className="nav-link">Our Solutions</a>
           <a href="#contact" className="btn btn-primary btn-sm">Contact Us</a>
         </nav>
@@ -49,7 +49,7 @@ export default function Navbar() {
 
       <div className="mobile-nav" id="mobileNav" hidden={!menuOpen}>
         <a href="#about" className="mobile-nav-link" onClick={closeMenu}>About Us</a>
-        <a href="#roadmap" className="mobile-nav-link" onClick={closeMenu}>Our Elements</a>
+        <a href="#roadmap" className="mobile-nav-link" onClick={closeMenu}>Our Roadmap</a>
         <a href="#solutions" className="mobile-nav-link" onClick={closeMenu}>Our Solutions</a>
         <a href="#contact" className="btn btn-primary mobile-nav-cta" onClick={closeMenu}>Contact Us</a>
       </div>
