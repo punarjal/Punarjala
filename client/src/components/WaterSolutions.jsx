@@ -81,25 +81,157 @@ function SolutionIcon({ id }) {
   }
 }
 
+function BannerIcon({ name }) {
+  switch (name) {
+    case "soil":
+      return (
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 10h18M3 14h18M5 18h14" />
+          <path d="M12 3v7M9 7l3-4 3 4" />
+        </svg>
+      );
+    case "lost-rain":
+      return (
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 13a4 4 0 0 1 .9-7.9 5.5 5.5 0 0 1 10.6 1.5A3.5 3.5 0 0 1 17.5 13H7z" />
+          <path d="M8 16l-1 3M12 16l-1 4M16 16l-1 3" />
+          <path d="M18 19l3 2M21 19l-3 2" />
+        </svg>
+      );
+    case "falling-table":
+      return (
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 7l6 6 4-4 8 8" />
+          <path d="M17 17h4v-4" />
+          <path d="M3 20h18" />
+        </svg>
+      );
+    case "percolation":
+      return (
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3s5 5.2 5 8.8a5 5 0 0 1-10 0C7 8.2 12 3 12 3z" />
+          <path d="M5 20h14M8 17l4 3 4-3" />
+        </svg>
+      );
+    case "aquifer":
+      return (
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3l8 4.5-8 4.5-8-4.5L12 3z" />
+          <path d="M4 12l8 4.5 8-4.5" />
+          <path d="M4 16.5l8 4.5 8-4.5" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 21V9" />
+          <path d="M12 13c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6z" />
+          <path d="M12 11c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z" />
+          <path d="M5 21h14" />
+        </svg>
+      );
+  }
+}
+
+const PROBLEM_POINTS = [
+  {
+    id: "soil",
+    title: "Hardened soil",
+    text: "Earlier, earthworms burrowed up to 30 feet deep and microorganisms kept soil porous, while native trees like Jamun acted as natural check dams. Today, chemical farming and urban concrete have sealed the earth.",
+  },
+  {
+    id: "lost-rain",
+    title: "Lost Rainwater",
+    text: "In standard soil, only 6%–6.5% of rainwater percolates (and just 4.5% in black cotton soil). Out of 40 lakh litres of rain that falls on a single acre, barely 2.4 lakh litres seep in. The rest runs off or evaporates between erratic dry spells.",
+  },
+  {
+    id: "falling-table",
+    title: "Falling Water Tables",
+    text: "Groundwater drops by roughly 10 to 30 metres every year. Regions like Kolar, which once struck water at 50–60 feet, now drill past 2,200 feet.",
+  },
+];
+
+const SOLUTION_POINTS = [
+  {
+    id: "percolation",
+    title: "5,000 litres per hour",
+    text: "Validated across thousands of installations, a single pit percolates about 5,000 litres of rainwater every hour it rains.",
+  },
+  {
+    id: "aquifer",
+    title: "10 lakh+ extra litres per acre",
+    text: "With an average 90–100 hours of seasonal rainfall, an acre captures roughly 10 lakh additional litres of groundwater each year, compounding year after year.",
+  },
+  {
+    id: "crops",
+    title: "Healthier farms, lower costs",
+    text: "Higher soil moisture lets farmers grow 2 to 3 crops a year. Within 5 years (approximately), shallow open wells replenish naturally, reducing dependence on ₹8–10 lakh deep borewells and heavy electricity bills.",
+  },
+];
+
 export default function WaterSolutions() {
   return (
     <section className="section solutions-section" id="solutions">
       <div className="container">
         <div className="why-water-banner reveal">
-          <div className="why-water-copy">
-            <span className="section-eyebrow light">Why Water First?</span>
-            <h2 className="section-title light">Stewardship Beyond Treatment</h2>
-            <p>
-              Water sustains people, agriculture, industry and ecosystems. Protecting it takes more
-              than treatment: it calls for conservation, recovery, responsible use and long-term
-              stewardship.
-            </p>
+          <div className="banner-block">
+            <div className="why-water-copy">
+              <span className="section-eyebrow light">The Problem</span>
+              <h2 className="section-title light">Why Our Groundwater Is Disappearing</h2>
+              <p>
+                Most of us assume water will always come from a borewell, a canal, or municipal
+                supply. Those sources are finite. Rain is the only reliable water source we get
+                every year, yet almost none of it reaches the ground anymore.
+              </p>
+            </div>
+
+            <div className="banner-cards-grid">
+              {PROBLEM_POINTS.map((item) => (
+                <article key={item.id} className="banner-mini-card">
+                  <div className="banner-mini-icon" aria-hidden="true">
+                    <BannerIcon name={item.id} />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <hr className="banner-divider" />
+
+          <div className="banner-block">
+            <div className="why-water-copy">
+              <span className="section-eyebrow light">Our Solution</span>
+              <h2 className="section-title light">The Jala Sanjeevini Pit</h2>
+              <p>
+                We don&rsquo;t guess where water goes; we map it! By studying local topography, land
+                slopes, and underground aquifers, Punarjala designs and builds Jala Sanjeevini Pits
+                tailored to each plot of land.
+              </p>
+            </div>
+
+            <div className="banner-cards-grid">
+              {SOLUTION_POINTS.map((item) => (
+                <article key={item.id} className="banner-mini-card">
+                  <div className="banner-mini-icon" aria-hidden="true">
+                    <BannerIcon name={item.id} />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
 
         <div className="section-header centered reveal">
           <span className="section-eyebrow">What We Deliver</span>
           <h2 className="section-title">Our Water-focused Solutions</h2>
+          <p className="section-subtitle">
+            Groundwater stress isn&rsquo;t limited to farmlands. At Punarjala, we work with
+            apartments, communities, commercial industries, and institutions as well.
+          </p>
         </div>
 
         <div className="solutions-grid">

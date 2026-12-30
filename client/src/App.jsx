@@ -6,6 +6,7 @@ import VisionMission from "./components/VisionMission";
 import ElementsRoadmap from "./components/ElementsRoadmap";
 import WaterSolutions from "./components/WaterSolutions";
 import HeroCanvas2D from "./components/HeroCanvas2D";
+import PartnerCta from "./components/PartnerCta";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -41,6 +42,7 @@ export default function App() {
         <VisionMission />
         <ElementsRoadmap />
         <WaterSolutions />
+        <PartnerCta />
         <div className="wave-divider-wrap" aria-hidden="true">
           <HeroCanvas2D className="section-wave-divider" />
         </div>

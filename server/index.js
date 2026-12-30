@@ -4,6 +4,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { sendContactEmail } from "../api/contact.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -73,7 +74,7 @@ export function createApp() {
   });
 
   // Stateless inquiry endpoint (no database connectivity)
-  app.post("/api/contact", contactLimiter, (req, res) => {
+  app.post("/api/contact", contactLimiter, async (req, res) => {
     const name = sanitizeText(req.body?.name);
     const phone = sanitizeText(req.body?.phone);
     const email = sanitizeText(req.body?.email);
@@ -89,14 +90,18 @@ export function createApp() {
       return res.status(400).json({ error: "Please provide a valid email address." });
     }
 
-    console.info(
-      `[Inquiry] worker=${process.pid} name="${name}" solution="${solution}" email="${email}"`
-    );
-
-    return res.status(200).json({
-      ok: true,
-      message: "Thank you! Your inquiry has been received by our team.",
-    });
+    try {
+      await sendContactEmail({ name, phone, email, solution, message });
+      return res.status(200).json({
+        ok: true,
+        message: "Thank you! Your inquiry has been sent to our team.",
+      });
+    } catch (err) {
+      console.error(`[SMTP Error] worker=${process.pid}`, err.message);
+      return res.status(503).json({
+        error: "Email service is unavailable right now. Please use your email client.",
+      });
+    }
   });
 
   // Serve hashed Vite assets with immutable long-term caching

@@ -10,10 +10,17 @@ export default function About() {
             <span className="section-eyebrow">About Punarjala</span>
             <h2 className="section-title">Transforming Environmental Goals Into Measurable Action</h2>
             <p className="lead-paragraph">
-              Punarjala drives a sustainable future by safeguarding nature&rsquo;s five elements:
-              water, earth, fire, air, and space. Starting with water, we integrate practical
-              engineering, innovation, and community engagement to transform environmental goals into
-              measurable action through conservation, rejuvenation, treatment, and reuse.
+              Punarjala brings together scientists, geologists, civil engineers, and community
+              mobilizers to restore groundwater through practical, field-tested engineering.
+            </p>
+            <p className="lead-paragraph">
+              We drive a sustainable future by safeguarding nature&rsquo;s five elements: water,
+              earth, fire, air, and space.
+            </p>
+            <p className="lead-paragraph">
+              Starting with water, we integrate practical engineering, innovation, and community
+              engagement to transform environmental goals into measurable action through
+              conservation, rejuvenation, treatment, and reuse.
             </p>
           </div>
 

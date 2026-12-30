@@ -673,6 +673,7 @@ a {
 /* Why Water First & Solutions */
 .solutions-section {
   background: var(--bg-soft);
+  padding-bottom: 2rem;
 }
 
 .why-water-banner {
@@ -685,13 +686,58 @@ a {
 }
 
 .why-water-copy {
-  max-width: 780px;
+  max-width: 100%;
+  margin-bottom: 1.75rem;
 }
 
 .why-water-copy p {
   color: rgba(255, 255, 255, 0.9);
   margin-bottom: 0;
   font-size: 1.05rem;
+}
+
+.banner-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.banner-mini-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+}
+
+.banner-mini-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #a8dcff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+.banner-mini-card h3 {
+  color: #ffffff;
+  font-size: 1.06rem;
+  margin-bottom: 0.45rem;
+}
+
+.banner-mini-card p {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.banner-divider {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  margin: 2.25rem 0;
 }
 
 .solutions-grid {
@@ -735,6 +781,58 @@ a {
 .solution-card p {
   margin: 0;
   font-size: 0.95rem;
+}
+
+/* Partner With Us CTA */
+.partner-section {
+  background: var(--bg-soft);
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.partner-card {
+  background: #ffffff;
+  border: 1px solid var(--mist-border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.partner-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--mist);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.partner-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.65rem;
+}
+
+.partner-card p {
+  margin: 0 0 1.5rem;
+  flex: 1;
 }
 
 /* Contact Section */
@@ -945,6 +1043,7 @@ a {
   .hero-grid,
   .about-grid,
   .vm-grid,
+  .partner-grid,
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -980,7 +1079,8 @@ a {
     gap: 2rem;
   }
 
-  .solutions-grid {
+  .solutions-grid,
+  .banner-cards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1013,6 +1113,7 @@ a {
   }
 
   .roadmap-row,
+  .banner-cards-grid,
   .solutions-grid,
   .form-row {
     grid-template-columns: 1fr;

@@ -2,6 +2,7 @@
   "name": "punarjala-website",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Punarjala Integrated Solutions LLP - React frontend with clustered, security-hardened Node.js static server",
   "scripts": {
     "install:all": "npm install --prefix client && npm install --prefix server",
@@ -9,5 +10,8 @@
     "dev:server": "npm run dev --prefix server",
     "build": "npm run build --prefix client",
     "start": "npm start --prefix server"
+  },
+  "dependencies": {
+    "nodemailer": "^11.1.0"
   }
 }
