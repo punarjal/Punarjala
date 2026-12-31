@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -9,9 +9,40 @@ import HeroCanvas2D from "./components/HeroCanvas2D";
 import PartnerCta from "./components/PartnerCta";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import CsrPartnershipPage from "./components/CsrPartnershipPage";
+
+const normalizePath = (pathname) => (pathname === "/csr-partnership" ? "/csr-partnership" : "/");
 
 export default function App() {
+  const [currentPath, setCurrentPath] = useState(() => normalizePath(window.location.pathname));
+
+  const navigate = useCallback((path, hash = "") => {
+    const targetPath = normalizePath(path);
+    const nextUrl = hash ? `${targetPath}${hash}` : targetPath;
+    if (window.location.pathname + window.location.hash !== nextUrl) {
+      window.history.pushState({}, "", nextUrl);
+    }
+    setCurrentPath(targetPath);
+
+    if (hash) {
+      requestAnimationFrame(() => {
+        const el = document.querySelector(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, []);
+
   useEffect(() => {
+    const onPopState = () => setCurrentPath(normalizePath(window.location.pathname));
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (currentPath !== "/") return undefined;
+
     const revealEls = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window && revealEls.length) {
       const observer = new IntersectionObserver(
@@ -31,24 +62,30 @@ export default function App() {
 
     revealEls.forEach((el) => el.classList.add("is-visible"));
     return undefined;
-  }, []);
+  }, [currentPath]);
 
   return (
     <>
-      <Navbar />
+      <Navbar currentPath={currentPath} onNavigate={navigate} />
       <main>
-        <Hero />
-        <About />
-        <VisionMission />
-        <ElementsRoadmap />
-        <WaterSolutions />
-        <PartnerCta />
-        <div className="wave-divider-wrap" aria-hidden="true">
-          <HeroCanvas2D className="section-wave-divider" />
-        </div>
-        <Contact />
+        {currentPath === "/csr-partnership" ? (
+          <CsrPartnershipPage onNavigateHome={(hash = "") => navigate("/", hash)} />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <VisionMission />
+            <ElementsRoadmap />
+            <WaterSolutions />
+            <PartnerCta onOpenCsr={() => navigate("/csr-partnership")} />
+            <div className="wave-divider-wrap" aria-hidden="true">
+              <HeroCanvas2D className="section-wave-divider" />
+            </div>
+            <Contact />
+          </>
+        )}
       </main>
-      <Footer />
+      <Footer variant={currentPath === "/csr-partnership" ? "soft" : "white"} />
     </>
   );
 }

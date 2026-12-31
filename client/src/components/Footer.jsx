@@ -1,10 +1,10 @@
 import { COMPANY_INFO } from "../data/punarjalaData";
 
-export default function Footer() {
+export default function Footer({ variant = "white" }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer">
+    <footer className={`site-footer site-footer--${variant}`}>
       <div className="footer-waves" aria-hidden="true">
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
           <path d="M0,42 C320,105 620,0 960,55 C1200,94 1340,35 1440,58 L1440,120 L0,120 Z" fill="#246BC4" />
@@ -19,10 +19,6 @@ export default function Footer() {
             <p className="footer-address">{COMPANY_INFO.address}</p>
           </div>
           <div className="footer-links">
-            <a href={`tel:${COMPANY_INFO.phones[0].raw}`}>{COMPANY_INFO.phones[0].short}</a>
-            <span aria-hidden="true">/</span>
-            <a href={`tel:${COMPANY_INFO.phones[1].raw}`}>{COMPANY_INFO.phones[1].short}</a>
-            <span aria-hidden="true">/</span>
             <a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a>
           </div>
         </div>

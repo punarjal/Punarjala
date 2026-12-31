@@ -1,4 +1,4 @@
-export default function PartnerCta() {
+export default function PartnerCta({ onOpenCsr }) {
   return (
     <section className="section partner-section" id="partner">
       <div className="container">
@@ -31,12 +31,21 @@ export default function PartnerCta() {
                 <path d="M12 21s-6.5-4.3-8.5-8.4A5 5 0 0 1 12 6.8a5 5 0 0 1 8.5 5.8C18.5 16.7 12 21 12 21z" />
               </svg>
             </div>
-            <h3>For Corporate CSR</h3>
+            <h3>For CSR Partnership</h3>
             <p>
               Partner with us to fund free Jala Sanjeevini Pits for farmers and turn your CSR budgets
               into measurable, permanent groundwater restoration.
             </p>
-            <a href="#contact" className="btn btn-primary btn-sm">
+            <a
+              href="/csr-partnership"
+              className="btn btn-primary btn-sm"
+              onClick={(e) => {
+                if (onOpenCsr) {
+                  e.preventDefault();
+                  onOpenCsr();
+                }
+              }}
+            >
               Explore More
             </a>
           </article>
