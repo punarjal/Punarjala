@@ -18,7 +18,7 @@ export async function sendContactEmail({ name, phone, email, solution, message }
   const port = Number(process.env.SMTP_PORT || 587);
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
-  const to = process.env.CONTACT_TO_EMAIL || "info@punarjala.com";
+  const to = process.env.CONTACT_TO_EMAIL || "punarjalallp@gmail.com";
 
   if (!host || !user || !pass) {
     const err = new Error("SMTP credentials are not configured.");
